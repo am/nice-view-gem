@@ -29,8 +29,9 @@
     LV_CANVAS_BUF_SIZE(CANVAS_SIZE, CANVAS_SIZE, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT), \
                        LV_DRAW_BUF_STRIDE_ALIGN)
 #else
-/* Fallback when LVGL does not expose LV_COLOR_FORMAT_L8 / canvas macros (e.g. minimal includes) */
-#define CANVAS_COLOR_FORMAT ((lv_color_format_t)3) /* LVGL 9 lv_color_format_t value for L8 */
+/* Fallback when LVGL does not expose LV_COLOR_FORMAT_L8 / canvas macros (e.g. minimal includes).
+ * Use numeric value 3 (LVGL 9 L8) so we do not require lv_color_format_t to be in scope. */
+#define CANVAS_COLOR_FORMAT 3
 /* L8 = 8 bpp: 68*68 bytes, plus padding for stride/alignment */
 #define CANVAS_BUF_SIZE (CANVAS_SIZE * CANVAS_SIZE + 64)
 #endif
