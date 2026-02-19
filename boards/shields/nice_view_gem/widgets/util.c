@@ -10,7 +10,7 @@ void to_uppercase(char *str) {
 
 void rotate_canvas(lv_obj_t *canvas) {
     static uint8_t cbuf_tmp[CANVAS_BUF_SIZE];
-    uint8_t *cbuf = lv_canvas_get_draw_buf(canvas)->data;
+    uint8_t *cbuf = (uint8_t *)lv_canvas_get_buf(canvas);
     memcpy(cbuf_tmp, cbuf, CANVAS_BUF_SIZE);
 
     lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
