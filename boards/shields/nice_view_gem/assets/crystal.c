@@ -1,5 +1,9 @@
 #include <lvgl.h>
 
+#ifndef LV_COLOR_FORMAT_I1
+#define LV_COLOR_FORMAT_I1 4 /* LVGL 9: 1-bit indexed when not in lv_color.h */
+#endif
+
 #ifndef LV_ATTRIBUTE_MEM_ALIGN
 #define LV_ATTRIBUTE_MEM_ALIGN
 #endif
