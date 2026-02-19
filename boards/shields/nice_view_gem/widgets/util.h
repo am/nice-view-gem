@@ -3,6 +3,17 @@
 #include <lvgl.h>
 #include <zmk/endpoints.h>
 
+/* Pull in LVGL color and draw-buf APIs (may not be included by lvgl.h in all builds) */
+#if defined(__has_include)
+#if __has_include(<lvgl/lv_color.h>)
+#include <lvgl/lv_color.h>
+#include <lvgl/lv_draw_buf.h>
+#elif __has_include(<lv_color.h>)
+#include <lv_color.h>
+#include <lv_draw_buf.h>
+#endif
+#endif
+
 #define SCREEN_WIDTH 68
 #define SCREEN_HEIGHT 160
 
@@ -11,10 +22,18 @@
 #define BUFFER_OFFSET_BOTTOM -112
 
 #define CANVAS_SIZE 68
+
+#if defined(LV_COLOR_FORMAT_L8)
 #define CANVAS_COLOR_FORMAT LV_COLOR_FORMAT_L8
 #define CANVAS_BUF_SIZE \
     LV_CANVAS_BUF_SIZE(CANVAS_SIZE, CANVAS_SIZE, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT), \
                        LV_DRAW_BUF_STRIDE_ALIGN)
+#else
+/* Fallback when LVGL does not expose LV_COLOR_FORMAT_L8 / canvas macros (e.g. minimal includes) */
+#define CANVAS_COLOR_FORMAT ((lv_color_format_t)3) /* LVGL 9 lv_color_format_t value for L8 */
+/* L8 = 8 bpp: 68*68 bytes, plus padding for stride/alignment */
+#define CANVAS_BUF_SIZE (CANVAS_SIZE * CANVAS_SIZE + 64)
+#endif
 
 #define LVGL_BACKGROUND                                                                            \
     IS_ENABLED(CONFIG_NICE_VIEW_WIDGET_INVERTED) ? lv_color_black() : lv_color_white()
